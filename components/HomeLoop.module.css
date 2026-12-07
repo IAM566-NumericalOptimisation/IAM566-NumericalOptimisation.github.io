@@ -1,0 +1,7 @@
+.canvas {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 38vw, 460px);
+  -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 55%, transparent 100%);
+}

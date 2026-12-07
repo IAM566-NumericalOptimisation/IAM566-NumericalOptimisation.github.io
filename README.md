@@ -67,9 +67,9 @@ A figure is a line on its own:
 [[LpBall]]
 ```
 
-The names that exist now are `SupInf`, `Affine`, `Span`, `Basis`, `Metric`, `LpBall`, `Cauchy`, `Projection`, `GramSchmidt`, `Subspaces`, `Transform`, and `Eigen` for chapter 0.1, and `ChordGap`, `LocalGlobal`, `OptimalSet`, `Epigraph`, `Sublevel`, `Tangent`, `LowerBound`, `Curvature`, `DomainMatters`, `LeastSquaresRank`, and `Jensen` for chapter 6 (in `components/figures/convex/`, with their mathematics in `lib/convex/models.ts`, checked by `npm run test:math`). They are registered, with their titles, in `components/figures/registry.tsx`. A new figure needs an entry there as well as the marker in the note. On a wide screen each figure sits beside its section and stays in view while the section is read.
+The names that exist now are `SupInf`, `Affine`, `Span`, `Basis`, `Metric`, `LpBall`, `Cauchy`, `Projection`, `GramSchmidt`, `Subspaces`, `Transform`, and `Eigen` for chapter 0.1, and `ChordGap`, `LocalGlobal`, `OptimalSet`, `Epigraph`, `Sublevel`, `Tangent`, `LowerBound`, `Curvature`, `DomainMatters`, `LeastSquaresRank`, and `Jensen` for chapter 6 (in `components/figures/convex/`, with their mathematics in `lib/convex/models.ts`), and `BusStop` (1), `PenaltyGeometry` (2), `GradientLevelCurves` (3), `CombinationExplorer` (4), `FarkasAlternatives` (5), `StationaryClassifier` (7), `NewtonVsBisection` (8), `LineSearchConditions` (9), `ConditionNumberZigzag` (10), `TrustRegionDecision` (11), `NewtonGNLM` (12) and `SR1BFGSCompare` (13) (in `components/figures/optimization/`, with their mathematics in `lib/optimization/` and their tests in `tests/`). These figures play by themselves while they are on screen, stop as soon as the reader touches them, start again after a few idle seconds, and stay still when the reader asks for reduced motion. `npm run test:math` checks both mathematics folders. They are registered, with their titles, in `components/figures/registry.tsx`. A new figure needs an entry there as well as the marker in the note. On a wide screen each figure sits beside its section and stays in view while the section is read.
 
-`linear-algebra.md` is the pattern to follow. The other files are still `status: forthcoming`.
+`linear-algebra.md` and `convex-functions.md` are the patterns to follow. Chapters 0.1 and 1 to 13 are published. `calculus.md` (0.2) is still `status: forthcoming`.
 
 ### 4. Open a pull request
 
@@ -94,3 +94,10 @@ Read the chapter at `http://localhost:3000/notes/<slug>/`. Check the contents, t
 | 4 | `content/notes/convex-sets.md` | `4 - Convex Sets.pdf` |
 | 5 | `content/notes/separation.md` | `5 - Separation and Farkas.pdf` |
 | 6 | `content/notes/convex-functions.md` | `6 - Convex Functions.pdf` |
+| 7 | `content/notes/optimality.md` | `7 - Optimality Conditions.pdf` |
+| 8 | `content/notes/newton.md` | `8 - Newton's Method.pdf` |
+| 9 | `content/notes/line-search.md` | `9 - Line Search.pdf` |
+| 10 | `content/notes/steepest-descent.md` | `10 - Steepest Descent.pdf` |
+| 11 | `content/notes/trust-region.md` | `11 - Modified Newton and Trust Regions.pdf` |
+| 12 | `content/notes/nonlinear-least-squares.md` | `12 - Gauss-Newton and Levenberg-Marquardt.pdf` |
+| 13 | `content/notes/quasi-newton.md` | `13 - Quasi-Newton Methods.pdf` |

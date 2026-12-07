@@ -261,3 +261,49 @@ export function Stepper({ steps, step, onStep }: { steps: string[]; step: number
     </div>
   );
 }
+
+/**
+ * A figure that plays by itself. `tick` runs every `ms` milliseconds while the
+ * element behind `ref` is on screen. Any pointer, key or input event inside it
+ * pauses the play, which resumes after `idle` milliseconds without one. Under
+ * reduced motion it never plays. Returns the ref and whether it is playing.
+ */
+export function useAutoplay<T extends HTMLElement = HTMLDivElement>(tick: () => void, ms: number, idle = 6000) {
+  const ref = useRef<T>(null);
+  const reduced = useReducedMotion();
+  const [visible, setVisible] = useState(false);
+  const [touched, setTouched] = useState(0); // time of the last user interaction
+  const [now, setNow] = useState(0);
+  const tickRef = useRef(tick);
+  tickRef.current = tick;
+  const touchedRef = useRef(0);
+  touchedRef.current = touched;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 });
+    io.observe(el);
+    const touch = () => setTouched(Date.now());
+    const events = ["pointerdown", "keydown", "input", "wheel"] as const;
+    events.forEach((ev) => el.addEventListener(ev, touch, { passive: true }));
+    return () => {
+      io.disconnect();
+      events.forEach((ev) => el.removeEventListener(ev, touch));
+    };
+  }, []);
+
+  const playing = !reduced && visible && now - touched >= idle;
+
+  useEffect(() => {
+    if (reduced || !visible) return;
+    const id = window.setInterval(() => {
+      const t = Date.now();
+      setNow(t);
+      if (t - touchedRef.current >= idle && !document.hidden) tickRef.current();
+    }, ms);
+    return () => window.clearInterval(id);
+  }, [reduced, visible, ms, idle]);
+
+  return { ref, playing };
+}

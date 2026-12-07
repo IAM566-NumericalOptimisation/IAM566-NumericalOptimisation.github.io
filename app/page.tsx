@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DescentField } from "@/components/DescentField";
+import { HomeLoop } from "@/components/HomeLoop";
 import { getNotes } from "@/lib/notes";
 import { site } from "@/lib/site";
 import styles from "./page.module.css";
@@ -9,22 +9,33 @@ export default function HomePage() {
 
   return (
     <main id="content" className={styles.page}>
-      <h1 className={styles.title}>Numerical Optimization</h1>
-      <p className={styles.lede}>
-        Lecture notes for IAM 566, Fall 2026, written from the <a href={site.notes}>course notes of Ali Ulvi Nohutçu</a>.
-      </p>
+      <section className={styles.hero}>
+        <div className={styles.intro}>
+          <p className={styles.chip}>IAM 566 · Fall 2026</p>
+          <h1 className={styles.title}>Numerical Optimization</h1>
+          <p className={styles.lede}>
+            Lecture notes written from the <a href={site.notes}>course notes of Ali Ulvi Nohutçu</a>.
+          </p>
+        </div>
 
-      <figure className={styles.band}>
-        <DescentField className={styles.field} />
-        <figcaption>
-          Gradient descent on (<i>x</i>² + <i>y</i> − 11)² + (<i>x</i> + <i>y</i>² − 7)², which has four minima.
-        </figcaption>
-      </figure>
+        <figure className={styles.band}>
+          <HomeLoop />
+          <figcaption>
+            <span className={styles.key}>
+              <span className={styles.swatchNewton} aria-hidden="true" /> Newton&apos;s method
+            </span>
+            <span className={styles.key}>
+              <span className={styles.swatchSteep} aria-hidden="true" /> steepest descent
+            </span>
+            <span className={styles.note}>Rosenbrock&apos;s function from (−1.2, 1), one Armijo line search, two directions.</span>
+          </figcaption>
+        </figure>
+      </section>
 
       <h2 id="chapters" className={styles.head}>
         Chapters
       </h2>
-      <ol className={styles.list}>
+      <ol className={styles.list} style={{ ["--rows" as string]: Math.ceil(notes.length / 2) }}>
         {notes.map((note) =>
           note.status === "published" ? (
             <li key={note.slug}>
